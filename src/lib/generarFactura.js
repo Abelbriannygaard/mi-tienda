@@ -30,8 +30,10 @@ export async function generarFactura(pedido) {
   const docTipo = dni.length >= 7 ? 96 : 99
   const docNro = dni.length >= 7 ? Number(dni) : 0
 
-  const hoy = new Date()
-  const fecha = `${hoy.getFullYear()}${String(hoy.getMonth() + 1).padStart(2, '0')}${String(hoy.getDate()).padStart(2, '0')}`
+  // Fecha de Argentina (el servidor usa otra zona horaria)
+  const fechaIso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Argentina/Buenos_Aires',
+  }).format(new Date())
   const total = Number(pedido.total) || 0
 
   const data = {
@@ -43,7 +45,7 @@ export async function generarFactura(pedido) {
     DocNro: docNro,
     CbteDesde: proximoNumero,
     CbteHasta: proximoNumero,
-    CbteFch: fecha,
+    CbteFch: fechaIso.replace(/-/g, ''),
     ImpTotal: total,
     ImpTotConc: 0,
     ImpNeto: total,
@@ -56,24 +58,27 @@ export async function generarFactura(pedido) {
 
   const resultado = await afip.ElectronicBilling.createVoucher(data)
 
-  const pdfBytes = await generarFacturaPdf({
-    pedido,
-    resultado,
-    puntoVenta: PUNTO_VENTA,
-    tipoComprobante: TIPO_COMPROBANTE,
-    numeroComprobante: proximoNumero,
-  })
-
-  const nombreArchivo = `factura-${PUNTO_VENTA}-${proximoNumero}.pdf`
-
-  const { error: errorSubida } = await supabaseAdmin.storage
-    .from('facturas')
-    .upload(nombreArchivo, pdfBytes, { contentType: 'application/pdf', upsert: true })
-
+  // La factura ya está emitida: un error del PDF no debe perder el CAE
   let facturaUrl = null
-  if (!errorSubida) {
-    const { data: urlData } = supabaseAdmin.storage.from('facturas').getPublicUrl(nombreArchivo)
-    facturaUrl = urlData.publicUrl
+  try {
+    const pdfBytes = await generarFacturaPdf({
+      pedido,
+      resultado,
+      puntoVenta: PUNTO_VENTA,
+      tipoComprobante: TIPO_COMPROBANTE,
+      numeroComprobante: proximoNumero,
+      fechaIso,
+    })
+
+    const nombreArchivo = `factura-${PUNTO_VENTA}-${proximoNumero}.pdf`
+    const { error } = await supabaseAdmin.storage
+      .from('facturas')
+      .upload(nombreArchivo, pdfBytes, { contentType: 'application/pdf', upsert: true })
+    if (error) throw error
+
+    facturaUrl = supabaseAdmin.storage.from('facturas').getPublicUrl(nombreArchivo).data.publicUrl
+  } catch (e) {
+    console.error(`Factura ${PUNTO_VENTA}-${proximoNumero} emitida (CAE ${resultado.CAE}) pero falló el PDF:`, e)
   }
 
   return {
