@@ -7,7 +7,7 @@
 // (si empatan, queda el de transferencia y el cupón no se gasta).
 // Escribí los códigos en mayúsculas. Para sumar otro cupón, agregalo a esta lista y hacé git push.
 
-export const CUPONES_QUE_SE_SUMAN_A_TRANSFERENCIA = ['BIENVENIDA', 'BIENVENIDA5']
+export const CUPONES_QUE_SE_SUMAN_A_TRANSFERENCIA = ['BIENVENIDA', 'BIENVENIDA5', 'AMBOS5']
 
 export function cuponSeSumaConTransferencia(codigo) {
   const normalizado = String(codigo || '').trim().toUpperCase()
