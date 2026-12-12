@@ -7,6 +7,7 @@ import Footer from './Footer'
 import MetaPixel from '../components/MetaPixel'
 import CuponDesdeQR from './CuponDesdeQR'
 import CartelSuscripcion from './CartelSuscripcion'
+import GoogleAnalytics from '@/components/GoogleAnalytics'
 
 export const metadata = {
   // Dirección oficial: Google la usa como base para todas las direcciones del sitio
@@ -33,7 +34,7 @@ export default function RootLayout({ children }) {
       <body>
         <CarritoProvider>
           <Header />
-          <MetaPixel />
+          <MetaPixel /> <GoogleAnalytics />
           <CuponDesdeQR />
           {children}
           <FloatingWhatsApp />
