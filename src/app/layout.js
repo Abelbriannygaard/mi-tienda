@@ -1,6 +1,7 @@
 // DESTINO: src/app/layout.js  (reemplaza el archivo actual)
 import { CarritoProvider } from '@/lib/carrito'
 import Header from './Header'
+import BarraEnvio from './BarraEnvio'
 import './globals.css'
 import FloatingWhatsApp from './FloatingWhatsApp'
 import Footer from './Footer'
@@ -33,6 +34,7 @@ export default function RootLayout({ children }) {
     <html lang="es">
       <body>
         <CarritoProvider>
+          <BarraEnvio />
           <Header />
           <MetaPixel /> <GoogleAnalytics />
           <CuponDesdeQR />

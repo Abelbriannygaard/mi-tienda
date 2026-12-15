@@ -1,3 +1,4 @@
+// DESTINO: src/app/Header.js  (reemplaza el archivo actual)
 'use client'
 
 import Link from 'next/link'
@@ -6,8 +7,11 @@ import { useRouter } from 'next/navigation'
 
 const SECCIONES = [
   { href: '/', label: 'Inicio' },
-  { href: '/quienes-somos', label: 'Quiénes somos' },
+  { href: '/#ambos', label: 'Ambos' },
+  { href: '/#chaquetas', label: 'Chaquetas' },
+  { href: '/#pantalones', label: 'Pantalones' },
   { href: '/guia-de-talles', label: 'Guía de talles' },
+  { href: '/quienes-somos', label: 'Quiénes somos' },
 ]
 
 // Umbrales de scroll. Al achicarse, el header pierde ~52px de alto y el contenido sube,

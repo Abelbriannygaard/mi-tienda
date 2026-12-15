@@ -15,7 +15,7 @@ export default function BannerCarrusel() {
     {
       tipo: 'imagen',
       src: '/banner-envio-gratis.png',
-      alt: 'Envío gratis en compras desde $150.000 a todo el país',
+      alt: 'Envío gratis en todos los productos a todo el país',
       href: null,
     },
     {
