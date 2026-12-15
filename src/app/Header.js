@@ -7,9 +7,9 @@ import { useRouter } from 'next/navigation'
 
 const SECCIONES = [
   { href: '/', label: 'Inicio' },
-  { href: '/#ambos', label: 'Ambos' },
-  { href: '/#chaquetas', label: 'Chaquetas' },
-  { href: '/#pantalones', label: 'Pantalones' },
+  { href: '/categoria/ambos', label: 'Ambos' },
+  { href: '/categoria/chaquetas', label: 'Chaquetas' },
+  { href: '/categoria/pantalones', label: 'Pantalones' },
   { href: '/guia-de-talles', label: 'Guía de talles' },
   { href: '/quienes-somos', label: 'Quiénes somos' },
 ]

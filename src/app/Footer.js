@@ -1,7 +1,9 @@
+// DESTINO: src/app/Footer.js  (reemplaza el archivo actual)
 'use client'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { WHATSAPP_NEGOCIO } from '@/lib/configTransferencia'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -19,6 +21,23 @@ export default function Footer() {
             Indumentaria médica y sanitaria con diseño propio, hace más de 5 años.
           </p>
           <p className="mt-3 text-sm text-[#8A8378]">CUIT: 20-31943343-1</p>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold text-[#2E2A26]">Contacto</h4>
+          <ul className="mt-2 space-y-2 text-sm text-[#8A8378]">
+            <li>
+              <a
+                href={`https://wa.me/${WHATSAPP_NEGOCIO}`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#2F6B63]"
+              >
+                WhatsApp
+              </a>
+            </li>
+            <li>Envíos a todo el país</li>
+          </ul>
         </div>
 
         <div>
