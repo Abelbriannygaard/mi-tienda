@@ -1,9 +1,10 @@
-// DESTINO: src/app/Header.js  (reemplaza el archivo actual)
+// Encabezado global rediseñado. Conserva navegación, búsqueda y carrito.
 'use client'
 
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import CarritoIcono from './CarritoIcono'
 
 const SECCIONES = [
   { href: '/', label: 'Inicio' },
@@ -11,15 +12,8 @@ const SECCIONES = [
   { href: '/categoria/chaquetas', label: 'Chaquetas' },
   { href: '/categoria/pantalones', label: 'Pantalones' },
   { href: '/guia-de-talles', label: 'Guía de talles' },
-  { href: '/quienes-somos', label: 'Quiénes somos' },
+  { href: '/quienes-somos', label: 'Nosotros' },
 ]
-
-// Umbrales de scroll. Al achicarse, el header pierde ~52px de alto y el contenido sube,
-// lo que hace bajar el scrollY. Si la distancia entre los dos umbrales es menor que ese
-// salto, el header rebota (se achica, se agranda, se achica...).
-// Por eso están separados por mucho más de 52px.
-const UMBRAL_ACHICAR = 140
-const UMBRAL_AGRANDAR = 10
 
 export default function Header() {
   const [busqueda, setBusqueda] = useState('')
@@ -27,12 +21,8 @@ export default function Header() {
   const [achicado, setAchicado] = useState(false)
   const router = useRouter()
 
-  // Achica el header al bajar y lo agranda al volver arriba.
   useEffect(() => {
-    function onScroll() {
-      const y = window.scrollY
-      setAchicado((prev) => (prev ? y > UMBRAL_AGRANDAR : y > UMBRAL_ACHICAR))
-    }
+    function onScroll() { setAchicado(window.scrollY > 40) }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -40,139 +30,74 @@ export default function Header() {
 
   function handleBuscar(e) {
     e.preventDefault()
-    if (busqueda.trim().length > 0) {
+    if (busqueda.trim()) {
       router.push(`/buscar?q=${encodeURIComponent(busqueda.trim())}`)
       setBusqueda('')
+      setMenuAbierto(false)
     }
   }
 
   return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 1000,
-        padding: achicado ? '6px 40px' : '14px 40px',
-        borderBottom: '1px solid #eee',
-        backgroundColor: '#fff',
-        boxShadow: achicado ? '0 2px 10px rgba(0,0,0,0.08)' : 'none',
-        transition: 'padding .3s ease, box-shadow .3s ease',
-        // Evita que el navegador reajuste el scroll solo cuando cambia el alto del header
-        overflowAnchor: 'none',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '20px',
-          flexWrap: 'wrap',
-        }}
-      >
-        <Link
-          href="/"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '10px',
-            textDecoration: 'none',
-          }}
+    <header className={`dm-site-header ${achicado ? 'is-compact' : ''}`}>
+      <div className="dm-header-main">
+        <button
+          type="button"
+          className="dm-menu-toggle"
+          aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={menuAbierto}
+          onClick={() => setMenuAbierto(!menuAbierto)}
         >
-          {/* Aureola que pulsa alrededor del logo */}
+          <span /><span /><span />
+        </button>
+
+        <Link href="/" className="dm-brand" aria-label="Dimedeti Ambos, inicio">
           <span className="dmt-aureola">
-            {/* Entrada: desliza desde la izquierda con borde redondeado y rebote */}
             <span className="dmt-entrada">
-              <img
-                src="/logo.png"
-                alt="dimedetiambos"
-                className="dmt-logo-img"
-                style={{
-                  height: achicado ? '52px' : '88px',
-                  width: 'auto',
-                  objectFit: 'contain',
-                  transition: 'height .3s ease',
-                }}
-              />
+              <img src="/logo.png" alt="Dimedeti Ambos" className="dmt-logo-img" />
             </span>
-          </span>
-          <span
-            style={{
-              fontSize: '20px',
-              fontWeight: 'bold',
-              color: '#333',
-              letterSpacing: '0.3px',
-            }}
-          >
-            Tienda
           </span>
         </Link>
 
-        {/* Menú de navegación - desktop */}
-        <nav
-          style={{
-            display: 'flex',
-            gap: '24px',
-            flexWrap: 'wrap',
-          }}
-        >
-          {SECCIONES.map((seccion) => (
-            <Link
-              key={seccion.href}
-              href={seccion.href}
-              style={{
-                textDecoration: 'none',
-                color: '#333',
-                fontSize: '15px',
-                fontWeight: 500,
-              }}
-            >
-              {seccion.label}
-            </Link>
+        <nav className="dm-desktop-nav" aria-label="Navegación principal">
+          {SECCIONES.map((s) => (
+            <Link key={s.href} href={s.href}>{s.label}</Link>
           ))}
         </nav>
 
-        {/* Buscador */}
-        <form
-          onSubmit={handleBuscar}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            border: '1px solid #ddd',
-            borderRadius: '999px',
-            padding: '6px 14px',
-            minWidth: '200px',
-            flex: '1 1 220px',
-            maxWidth: '320px',
-          }}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#888"
-            strokeWidth="2"
-            style={{ flexShrink: 0, marginRight: '8px' }}
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="M21 21l-4.3-4.3" />
+        <div className="dm-header-actions">
+          <form className="dm-search" onSubmit={handleBuscar} role="search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
+            </svg>
+            <input
+              type="search"
+              value={busqueda}
+              onChange={(e) => setBusqueda(e.target.value)}
+              placeholder="Buscar productos"
+              aria-label="Buscar productos"
+            />
+          </form>
+          <CarritoIcono />
+        </div>
+      </div>
+
+      <nav className={`dm-mobile-nav ${menuAbierto ? 'is-open' : ''}`} aria-label="Navegación móvil">
+        {SECCIONES.map((s) => (
+          <Link key={s.href} href={s.href} onClick={() => setMenuAbierto(false)}>{s.label}</Link>
+        ))}
+        <form className="dm-search dm-mobile-search" onSubmit={handleBuscar} role="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" />
           </svg>
           <input
-            type="text"
+            type="search"
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
-            placeholder="Buscar ambos..."
-            style={{
-              border: 'none',
-              outline: 'none',
-              fontSize: '14px',
-              width: '100%',
-              background: 'transparent',
-            }}
+            placeholder="Buscar productos"
+            aria-label="Buscar productos"
           />
         </form>
-      </div>
+      </nav>
     </header>
   )
 }

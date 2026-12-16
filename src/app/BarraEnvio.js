@@ -1,18 +1,17 @@
-// DESTINO: src/app/BarraEnvio.js  (archivo NUEVO)
+// Barra informativa superior
 'use client'
 
 import { usePathname } from 'next/navigation'
 
 export default function BarraEnvio() {
   const pathname = usePathname()
-
-  if (pathname?.startsWith('/admin')) {
-    return null
-  }
+  if (pathname?.startsWith('/admin')) return null
 
   return (
-    <div className="bg-[#2F6B63] px-4 py-2 text-center text-xs font-medium tracking-wide text-white sm:text-sm">
-      Envío gratis en todos los productos · A todo el país
+    <div className="dm-announcement">
+      <span>Envío gratis en todos los productos</span>
+      <span className="dm-announcement-separator">·</span>
+      <span>A todo el país</span>
     </div>
   )
 }
