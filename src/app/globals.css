@@ -155,3 +155,10 @@ button { -webkit-tap-highlight-color: transparent; }
 @media(min-width:901px){.dm-header-main{gap:14px;padding-left:2%;padding-right:2%}.dm-desktop-nav{gap:14px}.dm-header-actions>.dm-search{width:140px}}
 @media(min-width:901px) and (max-width:1200px){.dm-desktop-nav{gap:9px}.dm-desktop-nav a{font-size:10px;letter-spacing:0}.dm-header-actions>.dm-search{width:110px}}
 @media(min-width:901px) and (max-width:1100px){.dm-desktop-nav{flex-wrap:wrap}}
+@media (min-width: 901px) {
+  .dm-desktop-nav { gap: 34px; }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .dm-desktop-nav { gap: 18px; }
+  .dm-desktop-nav a { font-size: 11px; }
+}
