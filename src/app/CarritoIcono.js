@@ -43,8 +43,7 @@ export default function CarritoIcono() {
     <>
       <button type="button" className="dm-cart-trigger" onClick={abrirPanel}
         aria-label={`Abrir carrito, ${cantidadTotal} prendas`}>
-        <span className="dm-cart-trigger-icon" aria-hidden="true">🛍</span>
-        <span className="dm-cart-trigger-label">Mi carrito</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 7H6" /><circle cx="9" cy="20" r="1.3" /><circle cx="17" cy="20" r="1.3" /></svg>
         <span className="dm-cart-count" key={cantidadTotal}>{cantidadTotal}</span>
       </button>
 
