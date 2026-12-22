@@ -24,8 +24,8 @@ export default function BarraEnvio() {
         <span className="dm-announcement-separator">·</span>
         <span>A todo el país</span>
         {redes.filter(([, url]) => url).map(([nombre, url, d]) => (
-          <a key={nombre} href={url} target="_blank" rel="noreferrer" aria-label={nombre}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d={d} /></svg>
+          <a key={nombre} href={url} target="_blank" rel="noreferrer" aria-label={nombre} title={nombre} className="dm-red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={d} /></svg>
           </a>
         ))}
       </div>
