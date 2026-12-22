@@ -11,6 +11,10 @@ const SECCIONES = [
   { href: '/categoria/ambos', label: 'Ambos' },
   { href: '/categoria/chaquetas', label: 'Chaquetas' },
   { href: '/categoria/pantalones', label: 'Pantalones' },
+  { href: '/promo', label: 'Promo', hot: true },
+  { href: '/outlet', label: 'Outlet', hot: true },
+  { href: '/preguntas-frecuentes', label: 'Preguntas' },
+  { href: '/contacto', label: 'Contacto' },
   { href: '/guia-de-talles', label: 'Guía de talles' },
   { href: '/quienes-somos', label: 'Nosotros' },
 ]
@@ -60,7 +64,7 @@ export default function Header() {
 
         <nav className="dm-desktop-nav" aria-label="Navegación principal">
           {SECCIONES.map((s) => (
-            <Link key={s.href} href={s.href}>{s.label}</Link>
+            <Link key={s.href} href={s.href}>{s.label}{s.hot && <b className="dm-hot">HOT</b>}</Link>
           ))}
         </nav>
 
@@ -83,7 +87,7 @@ export default function Header() {
 
       <nav className={`dm-mobile-nav ${menuAbierto ? 'is-open' : ''}`} aria-label="Navegación móvil">
         {SECCIONES.map((s) => (
-          <Link key={s.href} href={s.href} onClick={() => setMenuAbierto(false)}>{s.label}</Link>
+          <Link key={s.href} href={s.href} onClick={() => setMenuAbierto(false)}>{s.label}{s.hot && <b className="dm-hot">HOT</b>}</Link>
         ))}
         <form className="dm-search dm-mobile-search" onSubmit={handleBuscar} role="search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
