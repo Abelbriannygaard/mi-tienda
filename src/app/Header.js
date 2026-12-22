@@ -8,9 +8,9 @@ import CarritoIcono from './CarritoIcono'
 
 const SECCIONES = [
   { href: '/', label: 'Inicio' },
-  { href: '/categoria/ambos', label: 'Ambos' },
-  { href: '/categoria/chaquetas', label: 'Chaquetas' },
-  { href: '/categoria/pantalones', label: 'Pantalones' },
+  { href: '/categoria/ambos', label: 'Ambos', soloCelular: true },
+  { href: '/categoria/chaquetas', label: 'Chaquetas', soloCelular: true },
+  { href: '/categoria/pantalones', label: 'Pantalones', soloCelular: true },
   { href: '/promo', label: 'Promo', hot: true },
   { href: '/outlet', label: 'Outlet', hot: true },
   { href: '/preguntas-frecuentes', label: 'Preguntas' },
@@ -63,7 +63,7 @@ export default function Header() {
         </Link>
 
         <nav className="dm-desktop-nav" aria-label="Navegación principal">
-          {SECCIONES.map((s) => (
+          {SECCIONES.filter((s) => !s.soloCelular).map((s) => (
             <Link key={s.href} href={s.href}>{s.label}{s.hot && <b className="dm-hot">HOT</b>}</Link>
           ))}
         </nav>
