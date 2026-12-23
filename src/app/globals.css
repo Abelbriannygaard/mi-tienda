@@ -133,11 +133,11 @@ button { -webkit-tap-highlight-color: transparent; }
   .dm-header-main{min-height:68px;padding:7px 14px}
   .dm-brand .dmt-logo-img,.dm-site-header.is-compact .dm-brand .dmt-logo-img{height:46px}
   .dm-cart-trigger{min-height:38px!important}
-  .dm-hero-slide{aspect-ratio:4/5}
-  .dm-hero-slide img{object-fit:cover}
-  .dm-hero-arrow{width:32px;height:32px;font-size:23px}
-  .dm-hero-prev{left:9px}.dm-hero-next{right:9px}
-  .dm-hero-dots{bottom:10px}
+  .dm-hero-slide{aspect-ratio:1636/900}
+  .dm-hero-slide img{object-fit:contain}
+  .dm-hero-arrow{width:28px;height:28px;font-size:20px}
+  .dm-hero-prev{left:4px}.dm-hero-next{right:4px}
+  .dm-hero-dots{bottom:6px}
   .dm-category-section,.dm-help-section{padding:42px 16px}
   .dm-category-grid{grid-template-columns:1fr;gap:22px}
   .dm-category-image{aspect-ratio:1.35/1}
