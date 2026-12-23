@@ -1,6 +1,5 @@
 'use client'
 
-import CarritoIcono from '../../CarritoIcono'
 import CalculadorEnvio from '../../CalculadorEnvio'
 import BloqueConfianza from '../../BloqueConfianza'
 import { useState, useEffect, useRef } from 'react'
@@ -167,7 +166,6 @@ export default function ProductoDetalle({ producto, variantes }) {
           <Link href="/" className="text-sm font-medium text-[#2F6B63] hover:text-[#28584F]">
             ← Volver al catálogo
           </Link>
-          <CarritoIcono />
         </div>
 
         <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-start md:gap-10">

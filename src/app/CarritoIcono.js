@@ -12,6 +12,21 @@ const pesos = (n) => new Intl.NumberFormat('es-AR', {
   style: 'currency', currency: 'ARS', maximumFractionDigits: 0,
 }).format(Number(n) || 0)
 
+// Puede haber más de un <CarritoIcono /> en la misma página. Se cuenta cuántos
+// bloquearon el scroll y recién se libera cuando lo sueltan todos.
+let bloqueos = 0
+let overflowOriginal = ''
+
+function bloquearScroll() {
+  if (bloqueos === 0) overflowOriginal = document.body.style.overflow
+  bloqueos += 1
+  document.body.style.overflow = 'hidden'
+  return () => {
+    bloqueos -= 1
+    if (bloqueos === 0) document.body.style.overflow = overflowOriginal
+  }
+}
+
 export default function CarritoIcono() {
   const {
     items, cantidadTotal, totalProductos, costoEnvio, envioGratis, total,
@@ -28,11 +43,10 @@ export default function CarritoIcono() {
     const alTeclear = (e) => {
       if (e.key === 'Escape') cerrarPanel()
     }
-    const overflowAnterior = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const liberarScroll = bloquearScroll()
     document.addEventListener('keydown', alTeclear)
     return () => {
-      document.body.style.overflow = overflowAnterior
+      liberarScroll()
       document.removeEventListener('keydown', alTeclear)
     }
     // cerrarPanel solo cambia el estado del panel, no hace falta volver a registrar el listener en cada render
