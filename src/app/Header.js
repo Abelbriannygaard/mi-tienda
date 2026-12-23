@@ -13,9 +13,10 @@ const SECCIONES = [
   { href: '/categoria/pantalones', label: 'Pantalones', soloCelular: true },
   { href: '/promo', label: 'Promo', hot: true },
   { href: '/outlet', label: 'Outlet', hot: true },
+  { href: '/guia-de-talles', label: 'Talles' },
+  { href: '/como-comprar', label: '¿Cómo comprar?' },
+  { href: '/contacto', label: 'Contactanos' },
   { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes' },
-  { href: '/contacto', label: 'Contacto' },
-  { href: '/guia-de-talles', label: 'Guía de talles' },
   { href: '/quienes-somos', label: 'Nosotros' },
 ]
 

@@ -207,3 +207,5 @@ button { -webkit-tap-highlight-color: transparent; }
 /* Mas separacion en el menu */
 @media(min-width:1251px){ .dm-desktop-nav{gap:clamp(20px,2.4vw,42px)} }
 @media(min-width:1101px) and (max-width:1250px){ .dm-desktop-nav{gap:18px} }
+
+@media(min-width:1101px){ .dm-desktop-nav{gap:clamp(14px,1.8vw,32px)} }
