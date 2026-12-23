@@ -456,7 +456,7 @@ export default function Checkout() {
                   checked={metodoPago === 'mercadopago'}
                   onChange={() => setMetodoPago('mercadopago')}
                 />
-                <span className="checkout-payment-icon"><img src="/mercadopago.png" alt="" style={{ maxHeight: 30, maxWidth: 76, objectFit: 'contain' }} /></span>
+                <span className="checkout-payment-icon"><img src="/mercadopago.png" alt="" style={{ maxHeight: 28, maxWidth: 66, objectFit: 'contain' }} /></span>
                 <span className="checkout-payment-copy">
                   <strong>Mercado Pago</strong>
                   <small>Tarjetas de crédito, débito y más medios de pago.</small>
@@ -470,7 +470,7 @@ export default function Checkout() {
                   checked={metodoPago === 'transferencia'}
                   onChange={() => setMetodoPago('transferencia')}
                 />
-                <span className="checkout-payment-icon"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#2F6B63" /><circle cx="18" cy="18" r="14.5" stroke="#F4F0E9" strokeOpacity="0.3" /><path d="M11 15h13.5M21 11.5l3.5 3.5-3.5 3.5M25 21.5H11.5M15 18l-3.5 3.5L15 25" stroke="#F4F0E9" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+                <span className="checkout-payment-icon"><svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#2F6B63" /><circle cx="18" cy="18" r="14.5" stroke="#F4F0E9" strokeOpacity="0.3" /><path d="M11 15h13.5M21 11.5l3.5 3.5-3.5 3.5M25 21.5H11.5M15 18l-3.5 3.5L15 25" stroke="#F4F0E9" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
                 <span className="checkout-payment-copy">
                   <strong>Transferencia bancaria</strong>
                   <small>{porcentajeDescuento}% de descuento pagando por transferencia.</small>
@@ -651,7 +651,7 @@ function opcionPagoStyle(seleccionada) {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
-    padding: '12px',
+    padding: seleccionada ? '11px' : '12px',
     border: seleccionada ? '2px solid #2F6B63' : '1px solid #E4DCCF',
     borderRadius: '12px',
     cursor: 'pointer',
