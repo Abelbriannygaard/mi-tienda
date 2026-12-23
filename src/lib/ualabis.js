@@ -114,7 +114,10 @@ export async function crearOrdenUalabis({ monto, descripcion, referencia, urlExi
     throw new Error('Ualá Bis devolvió una dirección inválida')
   }
   // Solo se redirige a direcciones https de Ualá
-  const dominioOk = /(^|\.)(ua\.la|uala\.com\.ar|ualabis\.com\.ar|uala\.com)$/i.test(destino.hostname)
+  // Dominios de Ualá: el real, y la página de pagos de pruebas (que Ualá aloja en vercel.app)
+  const dominioOk =
+    /(^|\.)(ua\.la|uala\.com\.ar|ualabis\.com\.ar|uala\.com)$/i.test(destino.hostname) ||
+    /^(stage-|dev-|sandbox-)?uala-arg-bis-link-de-pago-web\.vercel\.app$/i.test(destino.hostname)
   if (destino.protocol !== 'https:' || !dominioOk) {
     console.error('Ualá Bis: dirección de pago no reconocida:', destino.hostname)
     throw new Error('Ualá Bis devolvió una dirección no reconocida')
