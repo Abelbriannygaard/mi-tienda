@@ -456,44 +456,7 @@ export default function Checkout() {
                   checked={metodoPago === 'mercadopago'}
                   onChange={() => setMetodoPago('mercadopago')}
                 />
-                <span className="checkout-payment-icon">💳</span>
-                <span className="checkout-payment-copy">
-                  <strong>Mercado Pago</strong>
-                  <small>Tarjetas, dinero en cuenta, cuotas y más.</small>
-                </span>
-              </label>
-
-              <label style={{ ...opcionPagoStyle(conTransferencia), marginTop: 0 }} className="checkout-payment-option">
-                <input
-                  type="radio"
-                  name="metodoPago"
-                  checked={conTransferencia}
-                  onChange={() => setMetodoPago('transferencia')}
-                />
-                <span className="checkout-payment-icon">🏦</span>
-                <span className="checkout-payment-copy">
-                  <strong>Transferencia bancaria <em>{porcentajeDescuento}% OFF</em></strong>
-                  <small>
-                    {cuponNoSumaYEsMayor
-                      ? `Tu cupón ${cupon.codigo} ya te da un descuento mayor, así que no se suma el de transferencia.`
-                      : cuponDescartado
-                        ? `Ahorrás $${formatoPrecio(montoTransferencia)}. Tu cupón ${cupon.codigo} no se suma: se aplica el descuento mayor.`
-                        : cuponSeSuma
-                          ? `Ahorrás $${formatoPrecio(montoTransferencia)}. Se suma a tu cupón ${cupon.codigo}.`
-                          : `Ahorrás $${formatoPrecio(montoTransferencia)}. El descuento se aplica automáticamente.`}
-                  </small>
-                </span>
-              </label>
-
-              {GOCUOTAS_ACTIVO && (
-                <label style={{ ...opcionPagoStyle(conGoCuotas), marginTop: 0 }} className="checkout-payment-option">
-                  <input
-                    type="radio"
-                    name="metodoPago"
-                    checked={conGoCuotas}
-                    onChange={() => setMetodoPago('gocuotas')}
-                  />
-                  <span className="checkout-payment-icon">🟣</span>
+                <span className="checkout-payment-icon"><img src="/gocuotas.png" alt="Go Cuotas" style={{ height: 22, width: 'auto', maxWidth: 80, objectFit: 'contain' }} /></span>
                   <span className="checkout-payment-copy">
                     <strong>Go Cuotas</strong>
                     <small>{TEXTO_GOCUOTAS}</small>
