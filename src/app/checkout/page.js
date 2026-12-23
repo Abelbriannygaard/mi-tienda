@@ -456,7 +456,36 @@ export default function Checkout() {
                   checked={metodoPago === 'mercadopago'}
                   onChange={() => setMetodoPago('mercadopago')}
                 />
-                <span className="checkout-payment-icon"><img src="/gocuotas.png" alt="Go Cuotas" style={{ height: 22, width: 'auto', maxWidth: 80, objectFit: 'contain' }} /></span>
+                <span className="checkout-payment-icon"><img src="/mercadopago.png" alt="Mercado Pago" style={{ height: 22, width: 'auto', maxWidth: 80, objectFit: 'contain' }} /></span>
+                <span className="checkout-payment-copy">
+                  <strong>Mercado Pago</strong>
+                  <small>Tarjetas de crédito, débito y más medios de pago.</small>
+                </span>
+              </label>
+
+              <label style={opcionPagoStyle(metodoPago === 'transferencia')} className="checkout-payment-option">
+                <input
+                  type="radio"
+                  name="metodoPago"
+                  checked={metodoPago === 'transferencia'}
+                  onChange={() => setMetodoPago('transferencia')}
+                />
+                <span className="checkout-payment-icon">🏦</span>
+                <span className="checkout-payment-copy">
+                  <strong>Transferencia bancaria</strong>
+                  <small>{porcentajeDescuento}% de descuento pagando por transferencia.</small>
+                </span>
+              </label>
+
+              {GOCUOTAS_ACTIVO && (
+                <label style={opcionPagoStyle(metodoPago === 'gocuotas')} className="checkout-payment-option">
+                  <input
+                    type="radio"
+                    name="metodoPago"
+                    checked={metodoPago === 'gocuotas'}
+                    onChange={() => setMetodoPago('gocuotas')}
+                  />
+                  <span className="checkout-payment-icon"><img src="/gocuotas.png" alt="Go Cuotas" style={{ height: 22, width: 'auto', maxWidth: 80, objectFit: 'contain' }} /></span>
                   <span className="checkout-payment-copy">
                     <strong>Go Cuotas</strong>
                     <small>{TEXTO_GOCUOTAS}</small>
