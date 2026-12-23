@@ -22,6 +22,10 @@ import { track } from '@/lib/fbq'
 const GOCUOTAS_ACTIVO = process.env.NEXT_PUBLIC_GOCUOTAS_ACTIVO === 'true'
 const TEXTO_GOCUOTAS = 'Pagá en cuotas con tu tarjeta de débito.'
 
+// Tarjeta crédito/débito (Ualá Bis): la opción solo aparece si en Vercel está NEXT_PUBLIC_UALABIS_ACTIVO=true
+const UALABIS_ACTIVO = process.env.NEXT_PUBLIC_UALABIS_ACTIVO === 'true'
+const TEXTO_UALABIS = 'Pagá con tu tarjeta de crédito o débito.'
+
 // BotonGoogle ahora está dentro del <form>: si su botón no tiene type="button", enviaría el checkout.
 // Esto cancela solo ese envío y deja que el login con Google funcione igual.
 function SinEnvioDeFormulario({ children }) {
@@ -101,6 +105,7 @@ export default function Checkout() {
   const porcentajeDescuento = Math.round(DESCUENTO_TRANSFERENCIA * 100)
   const conTransferencia = metodoPago === 'transferencia'
   const conGoCuotas = metodoPago === 'gocuotas'
+  const conTarjeta = metodoPago === 'ualabis'
 
   // Cupón + transferencia (las reglas están en src/lib/configDescuentos.js):
   // - Los cupones de bienvenida SE SUMAN: primero se descuenta el cupón y el % de transferencia
@@ -258,6 +263,45 @@ export default function Checkout() {
 
         vaciarCarrito()
         router.push('/pago-transferencia')
+        return
+      }
+
+      if (conTarjeta) {
+        const res = await fetch('/api/crear-pedido-ualabis', {
+          method: 'POST',
+          headers: await cabecerasConSesion(),
+          body: JSON.stringify({
+            items,
+            zonaEnvio,
+            datosCliente: datos,
+            recaptchaToken: token,
+            cuponCodigo: cupon?.codigo || null,
+          }),
+        })
+        const data = await res.json()
+
+        if (!res.ok) {
+          if (data.cupon_invalido) quitarCupon()
+          alert(data.error || 'Hubo un error al iniciar el pago con tarjeta. Probá de nuevo.')
+          setEnviando(false)
+          return
+        }
+
+        // La pantalla de vuelta lee estos datos para avisar a Meta de la compra
+        try {
+          sessionStorage.setItem(
+            'pedido_ualabis',
+            JSON.stringify({
+              id: data.pedido_id,
+              total: data.total,
+              num_items: items.reduce((a, i) => a + i.cantidad, 0),
+              contents: items.map((i) => ({ id: String(i.id), quantity: i.cantidad, item_price: i.precio })),
+            })
+          )
+        } catch {}
+
+        // El carrito se vacía recién cuando vuelve con el pago hecho
+        window.location.href = data.url_pago
         return
       }
 
@@ -492,6 +536,22 @@ export default function Checkout() {
                   </span>
                 </label>
               )}
+
+              {UALABIS_ACTIVO && (
+                <label style={{ ...opcionPagoStyle(conTarjeta), marginTop: 0 }} className="checkout-payment-option">
+                  <input
+                    type="radio"
+                    name="metodoPago"
+                    checked={conTarjeta}
+                    onChange={() => setMetodoPago('ualabis')}
+                  />
+                  <span className="checkout-payment-icon"><svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#2F6B63" /><rect x="9" y="12" width="18" height="12" rx="2" stroke="#F4F0E9" strokeWidth="1.6" /><path d="M9 16h18" stroke="#F4F0E9" strokeWidth="1.6" /><path d="M12 21h4" stroke="#F4F0E9" strokeWidth="1.6" strokeLinecap="round" /></svg></span>
+                  <span className="checkout-payment-copy">
+                    <strong>Tarjeta crédito/débito</strong>
+                    <small>{TEXTO_UALABIS}</small>
+                  </span>
+                </label>
+              )}
             </div>
 
             {metodoPago === 'mercadopago' && <div className="checkout-brick"><BrandBrickMP /></div>}
@@ -513,7 +573,7 @@ export default function Checkout() {
               disabled={enviando}
               className="checkout-primary-button checkout-submit-button"
             >
-              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : conGoCuotas ? 'Continuar con Go Cuotas' : 'Continuar con Mercado Pago'}
+              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : conGoCuotas ? 'Continuar con Go Cuotas' : conTarjeta ? 'Continuar con tarjeta' : 'Continuar con Mercado Pago'}
             </button>
             <p className="checkout-submit-caption">Al confirmar, aceptás nuestros términos y condiciones de compra.</p>
           </div>
@@ -623,7 +683,7 @@ export default function Checkout() {
               disabled={enviando}
               className="checkout-primary-button checkout-submit-button"
             >
-              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : conGoCuotas ? 'Continuar con Go Cuotas' : 'Continuar con Mercado Pago'}
+              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : conGoCuotas ? 'Continuar con Go Cuotas' : conTarjeta ? 'Continuar con tarjeta' : 'Continuar con Mercado Pago'}
             </button>
             <p className="checkout-submit-caption">Al confirmar, aceptás nuestros términos y condiciones de compra.</p>
           </section>
