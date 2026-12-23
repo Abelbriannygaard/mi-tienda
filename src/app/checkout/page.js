@@ -18,6 +18,10 @@ import { etiquetaDescuento } from '@/lib/configCupones'
 import { TEXTO_RETIRO_CORTO } from '@/lib/configRetiro'
 import { track } from '@/lib/fbq'
 
+// Go Cuotas: la opción solo aparece si en Vercel está NEXT_PUBLIC_GOCUOTAS_ACTIVO=true
+const GOCUOTAS_ACTIVO = process.env.NEXT_PUBLIC_GOCUOTAS_ACTIVO === 'true'
+const TEXTO_GOCUOTAS = 'Pagá en cuotas con tu tarjeta de débito.'
+
 // BotonGoogle ahora está dentro del <form>: si su botón no tiene type="button", enviaría el checkout.
 // Esto cancela solo ese envío y deja que el login con Google funcione igual.
 function SinEnvioDeFormulario({ children }) {
@@ -96,6 +100,7 @@ export default function Checkout() {
   const esRetiro = zonaEnvio?.nombre === 'Retiro en persona'
   const porcentajeDescuento = Math.round(DESCUENTO_TRANSFERENCIA * 100)
   const conTransferencia = metodoPago === 'transferencia'
+  const conGoCuotas = metodoPago === 'gocuotas'
 
   // Cupón + transferencia (las reglas están en src/lib/configDescuentos.js):
   // - Los cupones de bienvenida SE SUMAN: primero se descuenta el cupón y el % de transferencia
@@ -253,6 +258,45 @@ export default function Checkout() {
 
         vaciarCarrito()
         router.push('/pago-transferencia')
+        return
+      }
+
+      if (conGoCuotas) {
+        const res = await fetch('/api/crear-pedido-gocuotas', {
+          method: 'POST',
+          headers: await cabecerasConSesion(),
+          body: JSON.stringify({
+            items,
+            zonaEnvio,
+            datosCliente: datos,
+            recaptchaToken: token,
+            cuponCodigo: cupon?.codigo || null,
+          }),
+        })
+        const data = await res.json()
+
+        if (!res.ok) {
+          if (data.cupon_invalido) quitarCupon()
+          alert(data.error || 'Hubo un error al iniciar el pago con Go Cuotas. Probá de nuevo.')
+          setEnviando(false)
+          return
+        }
+
+        // La pantalla de vuelta lee estos datos para avisar a Meta de la compra
+        try {
+          sessionStorage.setItem(
+            'pedido_gocuotas',
+            JSON.stringify({
+              id: data.pedido_id,
+              total: data.total,
+              num_items: items.reduce((a, i) => a + i.cantidad, 0),
+              contents: items.map((i) => ({ id: String(i.id), quantity: i.cantidad, item_price: i.precio })),
+            })
+          )
+        } catch {}
+
+        // El carrito se vacía recién cuando vuelve con el pago hecho
+        window.location.href = data.url_pago
         return
       }
 
@@ -440,9 +484,25 @@ export default function Checkout() {
                   </small>
                 </span>
               </label>
+
+              {GOCUOTAS_ACTIVO && (
+                <label style={{ ...opcionPagoStyle(conGoCuotas), marginTop: 0 }} className="checkout-payment-option">
+                  <input
+                    type="radio"
+                    name="metodoPago"
+                    checked={conGoCuotas}
+                    onChange={() => setMetodoPago('gocuotas')}
+                  />
+                  <span className="checkout-payment-icon">🟣</span>
+                  <span className="checkout-payment-copy">
+                    <strong>Go Cuotas</strong>
+                    <small>{TEXTO_GOCUOTAS}</small>
+                  </span>
+                </label>
+              )}
             </div>
 
-            {!conTransferencia && <div className="checkout-brick"><BrandBrickMP /></div>}
+            {metodoPago === 'mercadopago' && <div className="checkout-brick"><BrandBrickMP /></div>}
           </section>
 
           <div className="checkout-security-note">
@@ -461,7 +521,7 @@ export default function Checkout() {
               disabled={enviando}
               className="checkout-primary-button checkout-submit-button"
             >
-              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : 'Continuar con Mercado Pago'}
+              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : conGoCuotas ? 'Continuar con Go Cuotas' : 'Continuar con Mercado Pago'}
             </button>
             <p className="checkout-submit-caption">Al confirmar, aceptás nuestros términos y condiciones de compra.</p>
           </div>
@@ -571,7 +631,7 @@ export default function Checkout() {
               disabled={enviando}
               className="checkout-primary-button checkout-submit-button"
             >
-              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : 'Continuar con Mercado Pago'}
+              {enviando ? 'Procesando tu pedido...' : conTransferencia ? 'Confirmar pedido' : conGoCuotas ? 'Continuar con Go Cuotas' : 'Continuar con Mercado Pago'}
             </button>
             <p className="checkout-submit-caption">Al confirmar, aceptás nuestros términos y condiciones de compra.</p>
           </section>
