@@ -39,7 +39,7 @@
 .checkout-payment-options { display: grid; gap: 10px; }
 .checkout-payment-option { min-height: 72px; }
 .checkout-payment-option input { accent-color: #2F6B63; }
-.checkout-payment-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; background: #F4F0E9; font-size: 17px; }
+.checkout-payment-icon { display: grid; place-items: center; width: 76px; height: 36px; flex: 0 0 76px; }
 .checkout-payment-copy { display: flex; flex-direction: column; gap: 5px; }
 .checkout-payment-copy strong { color: #2E2A26; font-size: 14px; }
 .checkout-payment-copy small { color: #81796F; font-size: 12px; line-height: 1.4; font-weight: 400; }
