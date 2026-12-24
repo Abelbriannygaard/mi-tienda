@@ -4,7 +4,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { generarFactura } from './generarFactura'
 import { enviarEmailConfirmacionCliente, enviarEmailNotificacionVenta } from './enviarEmails'
-import { devolverUsoCupon } from './cupones'
+import { usarCupon, devolverUsoCupon } from './cupones'
 import { buscarOrdenGoCuotas } from './gocuotas'
 
 const supabaseAdmin = createClient(
@@ -61,7 +61,7 @@ export async function confirmarPagoGoCuotas(referencia) {
     return { ok: true, yaConfirmado: true }
   }
 
-  if (pedido.estado !== 'pending') {
+  if (pedido.estado !== 'pending' && pedido.estado !== 'cancelled') {
     // Por ejemplo, ya estaba cancelado y después llegó un pago: lo tiene que mirar una persona
     console.error(`REVISAR A MANO: Go Cuotas aprobó ${referencia} pero el pedido #${pedido.id} está "${pedido.estado}"`)
     return { ok: false, reintentar: false }
@@ -96,10 +96,12 @@ export async function confirmarPagoGoCuotas(referencia) {
     .from('pedidos')
     .update({ estado: 'approved' })
     .eq('id', pedido.id)
-    .eq('estado', 'pending')
+    .in('estado', ['pending', 'cancelled'])
     .select('id')
   if (error) throw error
   if (!actualizados || actualizados.length === 0) return { ok: true, yaConfirmado: true }
+
+  if (pedido.estado === 'cancelled' && pedido.cupon_codigo) await usarCupon(pedido.cupon_codigo)
 
   const factura = await facturarPedido(pedido)
   const pedidoPagado = { ...pedido, estado: 'approved', factura_pdf_url: factura?.pdfUrl || null }
