@@ -13,6 +13,7 @@ export default function Footer() {
     <footer className="dm-footer">
       <div className="dm-footer-main">
         <div className="dm-footer-brand">
+          <img src="/logo-dimedeti.png" alt="Logo Dimedeti" width={88} height={88} style={{ marginBottom: 12 }} />
           <h3>Dimedeti Ambos</h3>
           <p>Indumentaria médica y sanitaria con diseño propio, hace más de 5 años.</p>
           <p className="dm-footer-cuit">CUIT: 20-31943343-1</p>
