@@ -20,7 +20,7 @@ export const metadata = {
   description:
     'Ambos médicos y sanitarios confeccionados a pedido. Elegí tu talle y color y recibilo en todo el país.',
   icons: {
-    icon: '/icon-192.png',
+    icon: '/icon-192.png?v=2',
     apple: '/apple-touch-icon.png',
   },
 }
