@@ -1,3 +1,4 @@
+import { conPreciosReales } from '@/lib/preciosReales'
 // DESTINO: src/app/api/crear-preferencia/route.js  (reemplaza el archivo actual)
 import { MercadoPagoConfig, Preference } from 'mercadopago'
 import { NextResponse } from 'next/server'
@@ -40,7 +41,8 @@ export async function POST(request) {
   let cuponReservado = null
 
   try {
-    const { items, zonaEnvio, datosCliente, recaptchaToken, cuponCodigo } = await request.json()
+    let { items, zonaEnvio, datosCliente, recaptchaToken, cuponCodigo } = await request.json()
+    items = await conPreciosReales(items)
 
     const recaptchaValido = await verificarRecaptcha(recaptchaToken)
     if (!recaptchaValido) {

@@ -1,3 +1,4 @@
+import { conPreciosReales } from '@/lib/preciosReales'
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { calcularCostoEnvio } from '@/lib/configEnvioGratis'
@@ -84,7 +85,8 @@ export async function POST(request) {
   }
 
   try {
-    const { items, zonaEnvio, datosCliente, recaptchaToken, cuponCodigo } = await request.json()
+    let { items, zonaEnvio, datosCliente, recaptchaToken, cuponCodigo } = await request.json()
+    items = await conPreciosReales(items)
 
     const recaptchaValido = await verificarRecaptcha(recaptchaToken)
     if (!recaptchaValido) {
