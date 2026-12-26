@@ -20,7 +20,7 @@ import { track } from '@/lib/fbq'
 
 // Go Cuotas: la opción solo aparece si en Vercel está NEXT_PUBLIC_GOCUOTAS_ACTIVO=true
 const GOCUOTAS_ACTIVO = process.env.NEXT_PUBLIC_GOCUOTAS_ACTIVO === 'true'
-const TEXTO_GOCUOTAS = 'Pagá en cuotas con tu tarjeta de débito.'
+const TEXTO_GOCUOTAS = '3 y 6 cuotas sin interés, solo con tarjeta de débito.'
 
 // Tarjeta crédito/débito (Ualá Bis): la opción solo aparece si en Vercel está NEXT_PUBLIC_UALABIS_ACTIVO=true
 const UALABIS_ACTIVO = process.env.NEXT_PUBLIC_UALABIS_ACTIVO === 'true'
@@ -532,7 +532,7 @@ export default function Checkout() {
                   <span className="checkout-payment-icon"><img src="/gocuotas.png" alt="Go Cuotas" style={{ height: 22, width: 'auto', maxWidth: 80, objectFit: 'contain' }} /></span>
                   <span className="checkout-payment-copy">
                     <strong>Go Cuotas</strong>
-                    <small>{TEXTO_GOCUOTAS}</small>
+                    <small>{TEXTO_GOCUOTAS} <b style={{ display: 'inline-block', marginLeft: 6, padding: '2px 10px', border: '2px solid #d61f26', borderRadius: '50%', color: '#d61f26', whiteSpace: 'nowrap' }}>SIN INTERÉS</b></small>
                   </span>
                 </label>
               )}
