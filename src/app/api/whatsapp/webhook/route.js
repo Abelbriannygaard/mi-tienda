@@ -370,7 +370,9 @@ ENVÍOS:
 PAGOS:
 - Mercado Pago: dinero en cuenta, tarjeta de crédito o débito y cuotas sin tarjeta
 - Transferencia bancaria con 5% de descuento sobre los productos. Al confirmar el pedido recibe los datos y debe mandar el comprobante por este WhatsApp
-- El checkout también puede mostrar Go Cuotas (cuotas con débito) o tarjeta con Ualá Bis; que el cliente vea las opciones disponibles ahí
+- Tarjeta de crédito: SÍ se acepta. Si preguntan, respondé que sí, eligiendo en el checkout la opción "Tarjeta crédito/débito"
+- Cuotas sin interés: con Go Cuotas, en 3 y 6 cuotas, SOLO con tarjeta de débito. No las ofrezcas con tarjeta de crédito
+- Nunca menciones "Ualá Bis": decí "tarjeta de crédito o débito"
 
 PÁGINAS ÚTILES:
 - Cómo comprar: https://www.dimedetiambos.com.ar/como-comprar
