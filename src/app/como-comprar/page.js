@@ -6,8 +6,9 @@ export const metadata = { title: '¿Cómo comprar?' }
 const pagos = [
   [`Transferencia: ${Math.round(DESCUENTO_TRANSFERENCIA * 100)}% OFF`, 'El descuento se aplica sobre los productos.'],
   ['Mercado Pago', 'Pagá online de forma segura.'],
-   process.env.NEXT_PUBLIC_GOCUOTAS_ACTIVO === 'true' && ['Go Cuotas', '3 y 6 cuotas sin interés, solo con tarjeta de débito.'],
-  process.env.NEXT_PUBLIC_UALABIS_ACTIVO === 'true' && ['Tarjeta de crédito o débito', 'Pagá con tu tarjeta.'],filter(Boolean)
+  process.env.NEXT_PUBLIC_GOCUOTAS_ACTIVO === 'true' && ['Go Cuotas', '3 y 6 cuotas sin interés, solo con tarjeta de débito.'],
+  process.env.NEXT_PUBLIC_UALABIS_ACTIVO === 'true' && ['Tarjeta de crédito o débito', 'Pagá con tu tarjeta.'],
+].filter(Boolean)
 
 const pasos = [
   ['👕', 'Elegí tu modelo', 'Recorré la tienda y elegí el diseño y el color que más te guste.'],
