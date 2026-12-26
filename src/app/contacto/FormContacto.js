@@ -16,14 +16,14 @@ export default function FormContacto() {
       setEstado('No pudimos enviarlo. Probá de nuevo o escribinos por WhatsApp.')
     }
   }
-  const campo = 'w-full rounded border p-3'
+  const campo = 'mt-1 w-full rounded-2xl border border-gray-300 p-3 font-normal'
   return (
     <form onSubmit={enviar} className="flex flex-col gap-3">
-      <input name="nombre" required maxLength={80} placeholder="Nombre" className={campo} />
-      <input name="email" type="email" required maxLength={120} placeholder="Email" className={campo} />
-      <textarea name="mensaje" required maxLength={2000} rows={5} placeholder="Mensaje" className={campo} />
+      <label className="font-semibold">Nombre *<input name="nombre" required maxLength={80} className={campo} /></label>
+      <label className="font-semibold">Email *<input name="email" type="email" required maxLength={120} className={campo} /></label>
+      <label className="font-semibold">Mensaje *<textarea name="mensaje" required maxLength={2000} rows={5} className={campo} /></label>
       <input name="web" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
-      <button disabled={estado === 'Enviando…'} className="rounded bg-black p-3 font-semibold text-white">Enviar mensaje</button>
+      <button disabled={estado === 'Enviando…'} className="self-start rounded-full px-10 py-3 font-semibold" style={{ background: '#171717', color: '#fff' }}>Enviar mensaje</button>
       <p role="status">{estado}</p>
     </form>
   )
