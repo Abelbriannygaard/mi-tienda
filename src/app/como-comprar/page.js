@@ -55,7 +55,7 @@ export default function ComoComprar() {
       <div className="mt-8 rounded-xl bg-[#171717] p-6 text-center text-white">
         <p className="mb-4 text-lg font-semibold">¿Tenés dudas antes de comprar?</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <a href={`https://wa.me/${WHATSAPP_NEGOCIO}`} target="_blank" rel="noreferrer" className="rounded-lg bg-white px-5 py-2 font-semibold text-[#171717]">Escribinos por WhatsApp</a>
+          <a href={`https://wa.me/${WHATSAPP_NEGOCIO}`} target="_blank" rel="noreferrer" style={{ color: '#171717' }} className="rounded-lg bg-white px-5 py-2 font-semibold">Escribinos por WhatsApp</a>
           <Link href="/categoria/ambos" className="rounded-lg border border-white px-5 py-2 font-semibold">Ver ambos</Link>
         </div>
       </div>
