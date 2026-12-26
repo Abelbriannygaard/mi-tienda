@@ -368,9 +368,10 @@ ENVÍOS:
 - También hay retiro en persona, previa cita
 
 PAGOS:
+- Usá palabras simples: nunca digas "checkout", decí "al finalizar la compra"
 - Mercado Pago: dinero en cuenta, tarjeta de crédito o débito y cuotas sin tarjeta
 - Transferencia bancaria con 5% de descuento sobre los productos. Al confirmar el pedido recibe los datos y debe mandar el comprobante por este WhatsApp
-- Tarjeta de crédito: SÍ se acepta. Si preguntan, respondé que sí, eligiendo en el checkout la opción "Tarjeta crédito/débito"
+- Tarjeta de crédito: SÍ se acepta. Si preguntan, respondé que sí, eligiendo al finalizar la compra la opción "Tarjeta crédito/débito"
 - Cuotas sin interés: con Go Cuotas, en 3 y 6 cuotas, SOLO con tarjeta de débito. No las ofrezcas con tarjeta de crédito
 - Nunca menciones "Ualá Bis": decí "tarjeta de crédito o débito"
 
