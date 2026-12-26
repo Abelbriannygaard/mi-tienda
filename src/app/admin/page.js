@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import CerrarSesionBoton from './CerrarSesionBoton'
 import BotonGenerarEtiqueta from './BotonGenerarEtiqueta'
+import ElegirEnvio from './ElegirEnvio'
 import BotonAnularFactura from './BotonAnularFactura'
 import BotonConfirmarTransferencia from './BotonConfirmarTransferencia'
 import EditarDireccionBoton from './EditarDireccionBoton'
@@ -179,6 +180,7 @@ export default async function PanelAdmin() {
                   Pedido #{pedido.id} · {esTransferencia ? 'Ref' : 'Pago'} #{pedido.mercadopago_payment_id} · {new Date(pedido.created_at).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}
                 </p>
                 <BotonConfirmarTransferencia pedido={pedido} />
+                {!esperandoTransferencia && !esRetiro && <ElegirEnvio pedido={pedido} />}
                 {!esperandoTransferencia && !esRetiro && <BotonGenerarEtiqueta pedido={pedido} />}
                 <BotonAnularFactura pedido={pedido} />
                 <EditarDireccionBoton pedido={pedido} />

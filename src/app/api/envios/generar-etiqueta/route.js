@@ -58,7 +58,7 @@ export async function POST(request) {
     }
 
     const itemsSinEnvio = (pedido.items || []).filter(
-      (item) => !item.nombre?.toLowerCase().startsWith('envío')
+      (item) => !(item.precio < 0) && !item.nombre?.toLowerCase().startsWith('envío')
     )
 
     const totalItems =
