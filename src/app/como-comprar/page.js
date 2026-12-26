@@ -44,6 +44,14 @@ export default function ComoComprar() {
         ))}
       </ol>
 
+      <div className="mt-4 flex gap-3 md:gap-4">
+        <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171717] font-bold text-white">✓</span>
+        <div className="flex-1 rounded-xl border border-[#2F6B63] bg-[#eef5f3] p-4">
+          <h2 className="font-bold text-[#2F6B63]">¡Listo! Confirmá tu pedido</h2>
+          <p className="mt-1 text-sm text-gray-600">Revisá tu compra y tocá el botón para confirmar o continuar al pago. Si elegís transferencia, vas a recibir los datos bancarios para pagar.</p>
+        </div>
+      </div>
+
       <div className="mt-8 rounded-xl bg-[#171717] p-6 text-center text-white">
         <p className="mb-4 text-lg font-semibold">¿Tenés dudas antes de comprar?</p>
         <div className="flex flex-wrap justify-center gap-3">
