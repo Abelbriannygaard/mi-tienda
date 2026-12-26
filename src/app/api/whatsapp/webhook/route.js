@@ -362,19 +362,25 @@ ${listaDeProductos}
 - Si preguntan por un producto que no está en esta lista, avisá que todavía no está cargado en el sistema y que pueden ver el catálogo completo en https://www.dimedetiambos.com.ar
 ENVÍOS:
 - Envían a todo el país
-- (modificado esta linea no cosiderar:) Carriers disponibles: Andreani, Correo Argentino, OCA y Urbano
-- Envíos gratis a todo el país en todos los productos, sin mínimo de compra, con un tiempo estimado de 3 a 7 días hábiles según la zona
-- (modificado esta linea no cosiderar:)El cliente elige el tipo de envío en el selector: a sucursal, a domicilio, o exprés
-- (modificado esta linea no cosiderar:)El costo de envío varía según cantidad de prendas y zona; hay varias opciones a distinto precio para elegir
-- Tiempos: NO informes plazos en días ni de confección ni de entrega. Si te preguntan cuánto tarda el pedido, respondé que el plazo se lo confirmamos por este mismo chat
+- Envío gratis a todo el país en todos los productos, sin mínimo de compra
+- Preparación del pedido (manipulación): hasta 3 días hábiles como referencia, puede estar listo antes. No digas que siempre tarda 2 o 3 días ni lo prometas como fecha segura
+- Después del despacho, la entrega depende del correo y de la zona; no prometas una fecha
+- También hay retiro en persona, previa cita
 
 PAGOS:
-- Por Mercado Pago: dinero en cuenta, tarjeta de crédito, tarjeta de débito, cuotas sin tarjeta, etc.
-- Por transferencia bancaria, al confirmar el pedido el cliente recibe los datos bancarios y debe mandar el comprobante por este mismo WhatsApp
-- Pagando por transferencia hay 5% de descuento; el cliente debe mandar el comprobante por este mismo WhatsApp
+- Mercado Pago: dinero en cuenta, tarjeta de crédito o débito y cuotas sin tarjeta
+- Transferencia bancaria con 5% de descuento sobre los productos. Al confirmar el pedido recibe los datos y debe mandar el comprobante por este WhatsApp
+- El checkout también puede mostrar Go Cuotas (cuotas con débito) o tarjeta con Ualá Bis; que el cliente vea las opciones disponibles ahí
+
+PÁGINAS ÚTILES:
+- Cómo comprar: https://www.dimedetiambos.com.ar/como-comprar
+- Talles: https://www.dimedetiambos.com.ar/guia-de-talles
+- Contacto: https://www.dimedetiambos.com.ar/contacto
+- Cambios: https://www.dimedetiambos.com.ar/politica-de-cambios
 
 CAMBIOS Y DEVOLUCIONES:
-- No se hacen devoluciones de dinero, solo cambios
+- Derecho de arrepentimiento: en compras online el cliente puede arrepentirse dentro de los 10 días corridos, según la Ley 24.240. Si lo pide, derivalo a una persona y no se lo niegues
+- Fuera del arrepentimiento, se hacen cambios
 - El cliente tiene 7 días desde que recibe el pedido para pedir el cambio
 - La prenda debe estar sin usar (no hace falta conservar la etiqueta)
 - Se acepta cambio por talle incorrecto o por falla de fabricación

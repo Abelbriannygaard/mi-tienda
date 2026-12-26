@@ -65,8 +65,7 @@ export default function TerminosYCondiciones() {
         <Seccion titulo="Envíos y retiro">
           <p>
   El costo y las opciones de envío se calculan en el checkout según el código postal
-  de destino. También ofrecemos retiro en persona. El plazo de preparación del pedido
-  es de 4 a 12 días corridos, según la demanda del momento. Una vez despachado, el
+  de destino. También ofrecemos retiro en persona. La preparación del pedido (manipulación) puede llevar hasta 3 días hábiles, aunque puede estar listo antes. Es un plazo estimado. Una vez despachado, el
   plazo de entrega depende de la empresa de transporte y es estimado.
 </p>
         </Seccion>
